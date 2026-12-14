@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Free Replacements for Sales Orders by Luumos',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'category': 'Sales/Sales',
     'summary': 'Ship a free replacement on a sales order, and credit a later '
                'return against the replacement instead of refunding the customer',
@@ -27,7 +27,7 @@ Ships a free replacement for an item of a confirmed sales order in one step.
     'license': 'LGPL-3',
     'depends': ['sale_stock'],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'data/luumos_replacement_reason_data.xml',
         'wizard/luumos_replacement_wizard_views.xml',
         'views/luumos_replacement_reason_views.xml',

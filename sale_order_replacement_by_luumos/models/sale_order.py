@@ -4,7 +4,7 @@ import logging
 from markupsafe import Markup, escape
 
 from odoo import _, api, fields, models
-from odoo.tools import float_compare, str2bool
+from odoo.tools import float_compare
 
 from .res_config_settings import PARAM_INVOICE
 
@@ -76,7 +76,7 @@ class SaleOrder(models.Model):
                 or Tag.create({'name': _('Replacement')}))
 
     def _luumos_replacement_invoice_enabled(self):
-        return str2bool(self.env['ir.config_parameter'].sudo().get_param(PARAM_INVOICE, 'False'))
+        return self.env['ir.config_parameter'].sudo().get_bool(PARAM_INVOICE)
 
     def _luumos_invoice_replacements(self):
         """Post a 0.00 invoice (or 0.00 credit note) for the free
@@ -129,7 +129,7 @@ class SaleOrder(models.Model):
             if line.order_id != self:
                 continue
             new = line.qty_delivered
-            if float_compare(old, new, precision_rounding=line.product_uom_id.rounding) <= 0:
+            if line.product_uom_id.compare(old, new) <= 0:
                 continue
             qty = '%g' % (old - new)
             if line.luumos_is_replacement:

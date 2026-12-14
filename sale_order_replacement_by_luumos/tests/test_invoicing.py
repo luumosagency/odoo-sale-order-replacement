@@ -9,14 +9,14 @@ class TestReplacementInvoicing(ReplacementCase):
 
     def setUp(self):
         super().setUp()
-        self.env['ir.config_parameter'].sudo().set_param(PARAM_INVOICE, 'True')
+        self.env['ir.config_parameter'].sudo().set_bool(PARAM_INVOICE, True)
 
     def _replacement_moves(self, order):
         return order.invoice_ids.filtered(
             lambda m: m.invoice_line_ids.sale_line_ids.luumos_is_replacement)
 
     def test_off_by_setting(self):
-        self.env['ir.config_parameter'].sudo().set_param(PARAM_INVOICE, 'False')
+        self.env['ir.config_parameter'].sudo().set_bool(PARAM_INVOICE, False)
         order = self._order([(self.size38, 1)])
         self._replace(order, [(self.size38, 1, self._line(order, self.size38))])
         self.assertFalse(order.invoice_ids)

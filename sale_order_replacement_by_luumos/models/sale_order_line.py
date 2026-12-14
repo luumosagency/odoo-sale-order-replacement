@@ -93,7 +93,7 @@ class SaleOrderLine(models.Model):
             return shipped, returned
         outgoing, incoming = self._get_outgoing_incoming_moves()
         for move in outgoing.filtered(lambda m: m.state == 'done'):
-            shipped += move.product_uom._compute_quantity(
+            shipped += move.uom_id._compute_quantity(
                 move.quantity, self.product_uom_id, rounding_method='HALF-UP')
         for move in incoming.filtered(lambda m: m.state == 'done'):
             # Same filter as Odoo: an unlinked receipt that is not a return
@@ -101,7 +101,7 @@ class SaleOrderLine(models.Model):
             if (not move.origin_returned_move_id and not move.location_id._is_outgoing()
                     and self.product_uom_qty > 0 and not move.picking_id.return_id):
                 continue
-            returned += move.product_uom._compute_quantity(
+            returned += move.uom_id._compute_quantity(
                 move.quantity, self.product_uom_id, rounding_method='HALF-UP')
         return shipped, returned
 

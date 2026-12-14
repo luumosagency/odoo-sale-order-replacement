@@ -18,7 +18,7 @@
                     <field name="luumos_replacement_count" widget="statinfo" string="Replacements"/>
                 </button>
             </div>
-            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="before">
+            <xpath expr="//field[@name='order_line']/list" position="inside">
                 <field name="luumos_is_replacement" column_invisible="1"/>
             </xpath>
             <xpath expr="//field[@name='order_line']/list" position="attributes">

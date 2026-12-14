@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_luumos_replacement_reason_user,luumos.replacement.reason user,luumos.replacement.reason,sales_team.group_sale_salesman,r,
+access_luumos_replacement_reason_manager,luumos.replacement.reason manager,luumos.replacement.reason,sales_team.group_sale_manager,crud,
+access_luumos_replacement_reason_stock,luumos.replacement.reason stock,luumos.replacement.reason,stock.group_stock_user,r,
+access_luumos_replacement_wizard,luumos.replacement.wizard,luumos.replacement.wizard,sales_team.group_sale_salesman,crud,
+access_luumos_replacement_wizard_line,luumos.replacement.wizard.line,luumos.replacement.wizard.line,sales_team.group_sale_salesman,crud,

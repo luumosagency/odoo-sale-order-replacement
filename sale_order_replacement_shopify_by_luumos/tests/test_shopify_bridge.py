@@ -13,8 +13,8 @@ class TestShopifyReplacementBridge(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
-        cls.env['ir.config_parameter'].sudo().set_param(
-            'sale_order_replacement_by_luumos.invoice_replacements', 'False')
+        cls.env['ir.config_parameter'].sudo().set_bool(
+            'sale_order_replacement_by_luumos.invoice_replacements', False)
         cls.instance = cls.env['luumos.shopify.instance'].create({
             'name': 'Bridge Test Shop',
             'company_id': cls.env.company.id,
@@ -99,10 +99,8 @@ class TestShopifyReplacementBridge(TransactionCase):
         self._validate(first)
         repl, _reason = self._replace_items(order)
         self._validate(repl.move_ids.picking_id)
-        wizard = self.env['stock.return.picking'].with_context(
-            active_id=first.id, active_model='stock.picking').create({})
-        wizard.product_return_moves.quantity = 1
-        returned = self.env['stock.picking'].browse(wizard.action_create_returns()['res_id'])
+        returned = first._create_return()
+        returned.move_ids.product_uom_qty = 1
         self._validate(returned)
         self.assertEqual(paid.qty_delivered, 1.0)
         self.assertEqual(repl.qty_delivered, 0.0)

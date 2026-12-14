@@ -17,6 +17,41 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: sale_order_replacement_by_luumos
+#: model:ir.module.module,description:base.module_sale_order_replacement_by_luumos
+msgid ""
+"\n"
+"Ships a free replacement for an item of a confirmed sales order in one step.\n"
+"\n"
+"- A Free Replacement button on the order opens a wizard: pick the products\n"
+"  (another size or variant is fine), the quantity, a reason and a note.\n"
+"- Each product becomes a zero-price line on the order, with the taxes of the\n"
+"  line it replaces. Odoo creates the delivery as usual.\n"
+"- The delivery and the order are marked as a replacement with its reason, and\n"
+"  the cost of every replacement is recorded for reporting.\n"
+"- Return rule: when goods come back from a customer who also received a free\n"
+"  replacement, the return is credited against the replacement first, so the\n"
+"  customer is not refunded for an item they still have. Only once the\n"
+"  replacement is used up does a return reduce the paid line.\n"
+"- Optional 0.00 invoice for the replacement lines, so the order does not stay\n"
+"  \"to invoice\".\n"
+msgstr ""
+"\n"
+"Versendet eine kostenlose Ersatzlieferung für einen Artikel eines bestätigten Verkaufsauftrags in einem Schritt.\n"
+"\n"
+"- Die Schaltfläche Kostenlose Ersatzlieferung im Auftrag öffnet einen Assistenten: Wählen Sie die Produkte\n"
+"  (eine andere Größe oder Variante ist möglich), die Menge, einen Grund und eine Notiz.\n"
+"- Jedes Produkt wird eine Zeile ohne Preis im Auftrag, mit den Steuern der\n"
+"  ersetzten Zeile. Odoo erstellt die Lieferung wie gewohnt.\n"
+"- Lieferung und Auftrag werden mit Grund als Ersatzlieferung markiert, und\n"
+"  die Kosten jeder Ersatzlieferung werden für das Berichtswesen erfasst.\n"
+"- Retourenregel: Kommt Ware von einem Kunden zurück, der auch eine kostenlose\n"
+"  Ersatzlieferung erhalten hat, wird die Retoure zuerst mit der Ersatzlieferung verrechnet. So\n"
+"  erhält der Kunde keine Rückerstattung für einen Artikel, den er noch hat. Erst wenn die\n"
+"  Ersatzlieferung aufgebraucht ist, verringert eine Retoure die bezahlte Zeile.\n"
+"- Optionale Rechnung über 0.00 für die Ersatzzeilen, damit der Auftrag nicht\n"
+"  \"Abzurechnen\" bleibt.\n"
+
+#. module: sale_order_replacement_by_luumos
 #. odoo-python
 #: code:addons/sale_order_replacement_by_luumos/wizard/luumos_replacement_wizard.py:0
 msgid ""
@@ -203,6 +238,11 @@ msgstr "Zeile im Assistenten für kostenlose Ersatzlieferung"
 #: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.stock_picking_view_search_luumos_replacement
 msgid "Free Replacements"
 msgstr "Kostenlose Ersatzlieferungen"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.module.module,shortdesc:base.module_sale_order_replacement_by_luumos
+msgid "Free Replacements for Sales Orders by Luumos"
+msgstr "Kostenlose Ersatzlieferungen für Verkaufsaufträge von Luumos"
 
 #. module: sale_order_replacement_by_luumos
 #. odoo-python
@@ -439,6 +479,16 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.luumos_replacement_wizard_view_form
 msgid "Ship Replacement"
 msgstr "Ersatz versenden"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.module.module,summary:base.module_sale_order_replacement_by_luumos
+msgid ""
+"Ship a free replacement on a sales order, and credit a later return against "
+"the replacement instead of refunding the customer"
+msgstr ""
+"Versenden Sie eine kostenlose Ersatzlieferung zu einem Verkaufsauftrag und "
+"verrechnen Sie eine spätere Retoure mit der Ersatzlieferung, statt dem "
+"Kunden den Betrag zu erstatten"
 
 #. module: sale_order_replacement_by_luumos
 #: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_list_luumos_replacement

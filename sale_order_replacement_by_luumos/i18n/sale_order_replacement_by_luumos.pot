@@ -4,16 +4,36 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 03:22+0000\n"
-"PO-Revision-Date: 2026-12-14 03:22+0000\n"
+"POT-Creation-Date: 2026-12-14 03:27+0000\n"
+"PO-Revision-Date: 2026-12-14 03:27+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.module.module,description:base.module_sale_order_replacement_by_luumos
+msgid ""
+"\n"
+"Ships a free replacement for an item of a confirmed sales order in one step.\n"
+"\n"
+"- A Free Replacement button on the order opens a wizard: pick the products\n"
+"  (another size or variant is fine), the quantity, a reason and a note.\n"
+"- Each product becomes a zero-price line on the order, with the taxes of the\n"
+"  line it replaces. Odoo creates the delivery as usual.\n"
+"- The delivery and the order are marked as a replacement with its reason, and\n"
+"  the cost of every replacement is recorded for reporting.\n"
+"- Return rule: when goods come back from a customer who also received a free\n"
+"  replacement, the return is credited against the replacement first, so the\n"
+"  customer is not refunded for an item they still have. Only once the\n"
+"  replacement is used up does a return reduce the paid line.\n"
+"- Optional 0.00 invoice for the replacement lines, so the order does not stay\n"
+"  \"to invoice\".\n"
+msgstr ""
 
 #. module: sale_order_replacement_by_luumos
 #. odoo-python
@@ -191,6 +211,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_search_luumos_replacement
 #: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.stock_picking_view_search_luumos_replacement
 msgid "Free Replacements"
+msgstr ""
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.module.module,shortdesc:base.module_sale_order_replacement_by_luumos
+msgid "Free Replacements for Sales Orders by Luumos"
 msgstr ""
 
 #. module: sale_order_replacement_by_luumos
@@ -411,6 +436,13 @@ msgstr ""
 #. module: sale_order_replacement_by_luumos
 #: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.luumos_replacement_wizard_view_form
 msgid "Ship Replacement"
+msgstr ""
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.module.module,summary:base.module_sale_order_replacement_by_luumos
+msgid ""
+"Ship a free replacement on a sales order, and credit a later return against "
+"the replacement instead of refunding the customer"
 msgstr ""
 
 #. module: sale_order_replacement_by_luumos

@@ -1,6 +1,6 @@
 # Changelog
 
-## 19.0.1.0.0 (unreleased)
+## 20.0.1.0.0 (unreleased)
 
 First public version of Free Replacements for Sales Orders by Luumos.
 

@@ -11,7 +11,7 @@ class ReplacementCase(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         env = cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
-        env['ir.config_parameter'].sudo().set_param(PARAM_INVOICE, 'False')
+        env['ir.config_parameter'].sudo().set_bool(PARAM_INVOICE, False)
         cls.company = env.company
         cls.warehouse = env['stock.warehouse'].search([('company_id', '=', cls.company.id)], limit=1)
         cls.stock = cls.warehouse.lot_stock_id
@@ -99,11 +99,12 @@ class ReplacementCase(TransactionCase):
     def _return(self, picking, quantities):
         """Return ``quantities`` {product: qty} of a done delivery and
         validate the return. The return updates the order (to_refund)."""
-        wizard = self.env['stock.return.picking'].with_context(
-            active_id=picking.id, active_model='stock.picking').create({})
-        for line in wizard.product_return_moves:
-            line.quantity = quantities.get(line.product_id, 0.0)
-        action = wizard.action_create_returns()
-        returned = self.env['stock.picking'].browse(action['res_id'])
+        returned = picking._create_return()
+        for move in returned.move_ids:
+            qty = quantities.get(move.product_id, 0.0)
+            if qty:
+                move.product_uom_qty = qty
+            else:
+                move.unlink()
         self.assertTrue(all(m.to_refund for m in returned.move_ids))
         return self._deliver(returned)
