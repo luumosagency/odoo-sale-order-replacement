@@ -58,9 +58,8 @@
                 <field name="order_partner_id"/>
                 <field name="product_id"/>
                 <field name="luumos_replacement_reason_id"/>
-                <filter name="this_year" string="This Year"
-                        domain="[('create_date', '&gt;=', (context_today() + relativedelta(month=1, day=1)).strftime('%Y-%m-%d'))]"/>
-                <group expand="0" string="Group By">
+                <filter name="filter_create_date" string="Date" date="create_date"/>
+                <group>
                     <filter name="group_reason" string="Reason" context="{'group_by': 'luumos_replacement_reason_id'}"/>
                     <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
                     <filter name="group_month" string="Month" context="{'group_by': 'create_date:month'}"/>

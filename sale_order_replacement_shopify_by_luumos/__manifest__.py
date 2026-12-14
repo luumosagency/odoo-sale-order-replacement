@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Free Replacements for Shopify Orders by Luumos',
-    'version': '18.0.1.0.0',
+    'version': '19.0.1.0.0',
     'category': 'Sales/Sales',
     'summary': 'Connects Free Replacements by Luumos with the Replace Items '
                'wizard of Shopify Connector by Luumos',

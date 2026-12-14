@@ -45,7 +45,7 @@ class ReplacementCase(TransactionCase):
             'partner_id': self.partner.id,
             'order_line': [Command.create({
                 'product_id': product.id, 'product_uom_qty': qty,
-                'tax_id': [Command.set(self.tax_shop.ids)],
+                'tax_ids': [Command.set(self.tax_shop.ids)],
             }) for product, qty in lines],
         })
         if confirm:

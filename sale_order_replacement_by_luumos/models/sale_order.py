@@ -92,7 +92,7 @@ class SaleOrder(models.Model):
             lines = order.order_line.filtered(
                 lambda l: l.luumos_is_replacement and not l.display_type
                 and l._luumos_is_free())
-            precision = self.env['decimal.precision'].precision_get('Product Unit of Measure')
+            precision = self.env['decimal.precision'].precision_get('Product Unit')
             due = lines.filtered(lambda l: float_compare(l.qty_to_invoice, 0, precision_digits=precision) > 0)
             back = lines.filtered(lambda l: float_compare(l.qty_to_invoice, 0, precision_digits=precision) < 0)
             for move_type, subset in (('out_invoice', due), ('out_refund', back)):
@@ -129,7 +129,7 @@ class SaleOrder(models.Model):
             if line.order_id != self:
                 continue
             new = line.qty_delivered
-            if float_compare(old, new, precision_rounding=line.product_uom.rounding) <= 0:
+            if float_compare(old, new, precision_rounding=line.product_uom_id.rounding) <= 0:
                 continue
             qty = '%g' % (old - new)
             if line.luumos_is_replacement:

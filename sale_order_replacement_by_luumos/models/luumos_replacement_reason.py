@@ -16,7 +16,5 @@ class LuumosReplacementReason(models.Model):
     active = fields.Boolean(default=True)
     description = fields.Text(translate=True)
 
-    _sql_constraints = [
-        ('luumos_replacement_reason_code_uniq', 'unique(code)',
-         'A replacement reason with this code already exists.'),
-    ]
+    _luumos_replacement_reason_code_uniq = models.Constraint(
+        'unique(code)', 'A replacement reason with this code already exists.')

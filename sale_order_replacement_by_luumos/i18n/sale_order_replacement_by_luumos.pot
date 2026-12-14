@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 03:18+0000\n"
-"PO-Revision-Date: 2026-12-14 03:18+0000\n"
+"POT-Creation-Date: 2026-12-14 03:22+0000\n"
+"PO-Revision-Date: 2026-12-14 03:22+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -115,6 +115,11 @@ msgid "Damaged in transit"
 msgstr ""
 
 #. module: sale_order_replacement_by_luumos
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_search_luumos_replacement
+msgid "Date"
+msgstr ""
+
+#. module: sale_order_replacement_by_luumos
 #: model:luumos.replacement.reason,name:sale_order_replacement_by_luumos.reason_defective
 msgid "Defective product"
 msgstr ""
@@ -133,6 +138,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_reason__display_name
 #: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard__display_name
 #: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard_line__display_name
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_sale_order__display_name
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_stock_picking__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -214,14 +223,13 @@ msgid "Goodwill"
 msgstr ""
 
 #. module: sale_order_replacement_by_luumos
-#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_search_luumos_replacement
-msgid "Group By"
-msgstr ""
-
-#. module: sale_order_replacement_by_luumos
 #: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_reason__id
 #: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard__id
 #: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard_line__id
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_res_config_settings__id
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_sale_order__id
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_sale_order_line__id
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_stock_picking__id
 msgid "ID"
 msgstr ""
 
@@ -459,11 +467,6 @@ msgstr ""
 msgid ""
 "The parcel never arrived. If it comes back later, the return is credited "
 "against the replacement."
-msgstr ""
-
-#. module: sale_order_replacement_by_luumos
-#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_search_luumos_replacement
-msgid "This Year"
 msgstr ""
 
 #. module: sale_order_replacement_by_luumos

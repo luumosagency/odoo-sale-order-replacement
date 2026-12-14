@@ -115,7 +115,7 @@ class LuumosReplacementWizard(models.TransientModel):
             }
             taxes = self._replacement_taxes(order, row.product_id, replaced)
             if taxes:
-                vals['tax_id'] = [fields.Command.set(taxes.ids)]
+                vals['tax_ids'] = [fields.Command.set(taxes.ids)]
             new_lines |= SaleLine.create(vals)
 
         pickings = new_lines.move_ids.picking_id.filtered(
@@ -137,11 +137,11 @@ class LuumosReplacementWizard(models.TransientModel):
         the replaced line's, else the same product's, else the first taxed
         product line's."""
         lines = order.order_line.filtered(
-            lambda l: not l.display_type and not l.luumos_is_replacement and l.tax_id)
-        template = (replaced.filtered('tax_id')
+            lambda l: not l.display_type and not l.luumos_is_replacement and l.tax_ids)
+        template = (replaced.filtered('tax_ids')
                     or lines.filtered(lambda l: l.product_id == product)[:1]
                     or lines[:1])
-        return template.tax_id
+        return template.tax_ids
 
     def _post_note(self, order, new_lines, pickings):
         items = Markup('').join(

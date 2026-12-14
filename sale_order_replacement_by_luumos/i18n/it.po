@@ -121,6 +121,11 @@ msgid "Damaged in transit"
 msgstr "Danneggiato durante il trasporto"
 
 #. module: sale_order_replacement_by_luumos
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_search_luumos_replacement
+msgid "Date"
+msgstr "Data"
+
+#. module: sale_order_replacement_by_luumos
 #: model:luumos.replacement.reason,name:sale_order_replacement_by_luumos.reason_defective
 msgid "Defective product"
 msgstr "Prodotto difettoso"
@@ -139,6 +144,10 @@ msgstr "Abbandona"
 #: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_reason__display_name
 #: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard__display_name
 #: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard_line__display_name
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_sale_order__display_name
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_stock_picking__display_name
 msgid "Display Name"
 msgstr "Nome visualizzato"
 
@@ -226,14 +235,13 @@ msgid "Goodwill"
 msgstr "Gesto commerciale"
 
 #. module: sale_order_replacement_by_luumos
-#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_search_luumos_replacement
-msgid "Group By"
-msgstr "Raggruppa per"
-
-#. module: sale_order_replacement_by_luumos
 #: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_reason__id
 #: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard__id
 #: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard_line__id
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_res_config_settings__id
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_sale_order__id
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_sale_order_line__id
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_stock_picking__id
 msgid "ID"
 msgstr "ID"
 
@@ -500,11 +508,6 @@ msgid ""
 msgstr ""
 "Il pacco non è mai arrivato. Se torna in seguito, il reso viene accreditato "
 "sulla sostituzione."
-
-#. module: sale_order_replacement_by_luumos
-#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_search_luumos_replacement
-msgid "This Year"
-msgstr "Questo anno"
 
 #. module: sale_order_replacement_by_luumos
 #: model:ir.model.fields,help:sale_order_replacement_by_luumos.field_stock_picking__luumos_is_replacement

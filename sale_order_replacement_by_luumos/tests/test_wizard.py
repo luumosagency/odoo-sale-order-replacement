@@ -44,7 +44,7 @@ class TestReplacementWizard(ReplacementCase):
     def test_taxes_follow_the_order_not_the_product(self):
         order = self._order([(self.size38, 1)])
         repl = self._replace(order, [(self.size38, 1, self._line(order, self.size38))])
-        self.assertEqual(repl.tax_id, self.tax_shop)
+        self.assertEqual(repl.tax_ids, self.tax_shop)
 
     def test_size_swap_replaces_the_chosen_line(self):
         order = self._order([(self.size38, 1), (self.bag, 1)])
@@ -52,7 +52,7 @@ class TestReplacementWizard(ReplacementCase):
         repl = self._replace(order, [(self.size39, 1, paid)])
         self.assertEqual(repl.product_id, self.size39)
         self.assertEqual(repl.luumos_replaced_line_id, paid)
-        self.assertEqual(repl.tax_id, self.tax_shop)
+        self.assertEqual(repl.tax_ids, self.tax_shop)
 
     def test_added_row_without_link_finds_the_same_product(self):
         order = self._order([(self.bag, 1), (self.size38, 1)])
@@ -106,7 +106,7 @@ class TestReplacementWizard(ReplacementCase):
                                                    else [('luumos_is_replacement', '=', True)])
         self.assertIn(self._line(order, self.bag, replacement=True), lines)
         self.assertNotIn(self._line(order, self.bag), lines)
-        result = self.env['sale.order.line'].read_group(
+        result = self.env['sale.order.line']._read_group(
             [('luumos_is_replacement', '=', True), ('order_id', '=', order.id)],
-            ['luumos_replacement_cost:sum'], ['luumos_replacement_reason_id'])
-        self.assertEqual(result[0]['luumos_replacement_cost'], 5.0)
+            ['luumos_replacement_reason_id'], ['luumos_replacement_cost:sum'])
+        self.assertEqual(result[0][1], 5.0)

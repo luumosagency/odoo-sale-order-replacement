@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Free Replacements for Sales Orders by Luumos',
-    'version': '18.0.1.0.0',
+    'version': '19.0.1.0.0',
     'category': 'Sales/Sales',
     'summary': 'Ship a free replacement on a sales order, and credit a later '
                'return against the replacement instead of refunding the customer',
