@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_picking_view_form_luumos_replacement" model="ir.ui.view">
+        <field name="name">stock.picking.form.luumos.replacement</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <field name="origin" position="after">
+                <field name="luumos_is_replacement" invisible="1"/>
+                <field name="luumos_replacement_reason_id" invisible="not luumos_is_replacement"/>
+            </field>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-info mb-0" role="status" invisible="not luumos_is_replacement">
+                    This delivery ships a free replacement.
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="stock_picking_view_search_luumos_replacement" model="ir.ui.view">
+        <field name="name">stock.picking.search.luumos.replacement</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <filter name="backorder" position="after">
+                <filter name="luumos_replacement" string="Free Replacements"
+                        domain="[('luumos_is_replacement', '=', True)]"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

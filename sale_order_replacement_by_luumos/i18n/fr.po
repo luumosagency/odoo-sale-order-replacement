@@ -1,0 +1,566 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_order_replacement_by_luumos
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 03:18+0000\n"
+"PO-Revision-Date: 2026-12-14 03:18+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/wizard/luumos_replacement_wizard.py:0
+msgid ""
+"\"%(line)s\" already has %(qty)s returned. A free replacement on top of a "
+"refund gives the customer both the money and the goods: check the credit "
+"note before you confirm."
+msgstr ""
+"Quantité déjà retournée pour « %(line)s » : %(qty)s. Un remplacement gratuit"
+" en plus d'un remboursement donne au client à la fois l'argent et la "
+"marchandise : vérifiez l'avoir avant de confirmer."
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/models/sale_order.py:0
+msgid "%(qty)s × \"%(line)s\" at %(price)s: refund due"
+msgstr "%(qty)s × « %(line)s » à %(price)s : remboursement dû"
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/models/sale_order.py:0
+msgid "%(qty)s × \"%(line)s\": free replacement, nothing to refund"
+msgstr "%(qty)s × « %(line)s » : remplacement gratuit, rien à rembourser"
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/wizard/luumos_replacement_wizard.py:0
+msgid "%(qty)s × %(product)s"
+msgstr "%(qty)s × %(product)s"
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/wizard/luumos_replacement_wizard.py:0
+msgid "%(qty)s × %(product)s, replaces \"%(replaced)s\""
+msgstr "%(qty)s × %(product)s, remplace « %(replaced)s »"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.constraint,message:sale_order_replacement_by_luumos.constraint_luumos_replacement_reason_luumos_replacement_reason_code_uniq
+msgid "A replacement reason with this code already exists."
+msgstr "Un motif de remplacement avec ce code existe déjà."
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_reason__active
+msgid "Active"
+msgstr "Actif"
+
+#. module: sale_order_replacement_by_luumos
+#: model_terms:ir.actions.act_window,help:sale_order_replacement_by_luumos.luumos_replacement_reason_action
+msgid "Add a replacement reason"
+msgstr "Ajouter un motif de remplacement"
+
+#. module: sale_order_replacement_by_luumos
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.luumos_replacement_reason_view_search
+msgid "Archived"
+msgstr "Archivé"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_sale_order__luumos_can_replace
+msgid "Can Ship Replacement"
+msgstr "Peut expédier un remplacement"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_reason__code
+msgid "Code"
+msgstr "Code"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_sale_order_line__luumos_company_currency_id
+msgid "Company Currency"
+msgstr "Devise de la société"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model,name:sale_order_replacement_by_luumos.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,help:sale_order_replacement_by_luumos.field_sale_order_line__luumos_replacement_cost
+msgid ""
+"Cost of the replaced goods when the replacement was created (product cost x "
+"quantity, in the company currency)."
+msgstr ""
+"Coût de la marchandise remplacée au moment de la création du remplacement "
+"(coût du produit x quantité, dans la devise de la société)."
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_reason__create_uid
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard__create_uid
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard_line__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_reason__create_date
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard__create_date
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard_line__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: sale_order_replacement_by_luumos
+#: model:luumos.replacement.reason,name:sale_order_replacement_by_luumos.reason_damaged
+msgid "Damaged in transit"
+msgstr "Endommagé pendant le transport"
+
+#. module: sale_order_replacement_by_luumos
+#: model:luumos.replacement.reason,name:sale_order_replacement_by_luumos.reason_defective
+msgid "Defective product"
+msgstr "Produit défectueux"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_reason__description
+msgid "Description"
+msgstr "Description"
+
+#. module: sale_order_replacement_by_luumos
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.luumos_replacement_wizard_view_form
+msgid "Discard"
+msgstr "Ignorer"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_reason__display_name
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard__display_name
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard_line__display_name
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: sale_order_replacement_by_luumos
+#: model_terms:ir.actions.act_window,help:sale_order_replacement_by_luumos.luumos_replacement_reason_action
+msgid ""
+"Every free replacement records why it was shipped, for your error "
+"statistics."
+msgstr ""
+"Chaque remplacement gratuit enregistre le motif de son expédition, pour vos "
+"statistiques d'erreurs."
+
+#. module: sale_order_replacement_by_luumos
+#: model_terms:ir.actions.act_window,help:sale_order_replacement_by_luumos.sale_order_line_action_luumos_replacement
+msgid ""
+"Every replacement shipped with the Free Replacement button on a sales order "
+"shows up here, with its reason and cost."
+msgstr ""
+"Chaque remplacement expédié avec le bouton Remplacement gratuit d'une "
+"commande client apparaît ici, avec son motif et son coût."
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/models/sale_order.py:0
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_sale_order_line__luumos_is_replacement
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_stock_picking__luumos_is_replacement
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.luumos_replacement_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_view_form_luumos_replacement
+msgid "Free Replacement"
+msgstr "Remplacement gratuit"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model,name:sale_order_replacement_by_luumos.model_luumos_replacement_wizard
+msgid "Free Replacement Wizard"
+msgstr "Assistant de remplacement gratuit"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model,name:sale_order_replacement_by_luumos.model_luumos_replacement_wizard_line
+msgid "Free Replacement Wizard Line"
+msgstr "Ligne de l'assistant de remplacement gratuit"
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/models/sale_order.py:0
+#: model:ir.actions.act_window,name:sale_order_replacement_by_luumos.sale_order_line_action_luumos_replacement
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_sale_order_line__luumos_replacement_line_ids
+#: model:ir.ui.menu,name:sale_order_replacement_by_luumos.menu_luumos_replacement_report
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_graph_luumos_replacement
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_list_luumos_replacement
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_pivot_luumos_replacement
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_search_luumos_replacement
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.stock_picking_view_search_luumos_replacement
+msgid "Free Replacements"
+msgstr "Remplacements gratuits"
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/wizard/luumos_replacement_wizard.py:0
+msgid "Free replacement (%(reason)s), delivery %(pickings)s:"
+msgstr "Remplacement gratuit (%(reason)s), livraison %(pickings)s :"
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/models/stock_picking.py:0
+msgid "Free replacement shipped: %(picking)s, tracking %(tracking)s."
+msgstr "Remplacement gratuit expédié : %(picking)s, suivi %(tracking)s."
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/models/stock_picking.py:0
+msgid "Free replacement shipped: %(picking)s."
+msgstr "Remplacement gratuit expédié : %(picking)s."
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/wizard/luumos_replacement_wizard.py:0
+msgid "Free replacements can only be shipped on confirmed orders."
+msgstr ""
+"Les remplacements gratuits ne peuvent être expédiés que pour des commandes "
+"confirmées."
+
+#. module: sale_order_replacement_by_luumos
+#: model:luumos.replacement.reason,name:sale_order_replacement_by_luumos.reason_goodwill
+msgid "Goodwill"
+msgstr "Geste commercial"
+
+#. module: sale_order_replacement_by_luumos
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_search_luumos_replacement
+msgid "Group By"
+msgstr "Regrouper par"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_reason__id
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard__id
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard_line__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_res_config_settings__luumos_replacement_invoice
+msgid "Invoice Replacements at 0.00"
+msgstr "Facturer les remplacements à 0.00"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_reason__write_uid
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard__write_uid
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard_line__write_uid
+msgid "Last Updated by"
+msgstr "Mis à jour par"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_reason__write_date
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard__write_date
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard_line__write_date
+msgid "Last Updated on"
+msgstr "Mis à jour le"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,help:sale_order_replacement_by_luumos.field_luumos_replacement_wizard__note
+msgid "Logged on the order together with the replacement."
+msgstr "Consigné sur la commande avec le remplacement."
+
+#. module: sale_order_replacement_by_luumos
+#: model:luumos.replacement.reason,name:sale_order_replacement_by_luumos.reason_lost
+msgid "Lost or stopped parcel"
+msgstr "Colis perdu ou bloqué"
+
+#. module: sale_order_replacement_by_luumos
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_search_luumos_replacement
+msgid "Month"
+msgstr "Mois"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_reason__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: sale_order_replacement_by_luumos
+#: model_terms:ir.actions.act_window,help:sale_order_replacement_by_luumos.sale_order_line_action_luumos_replacement
+msgid "No free replacements yet"
+msgstr "Aucun remplacement gratuit pour l'instant"
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/wizard/luumos_replacement_wizard.py:0
+msgid ""
+"Odoo created no delivery for the replacement. Check the products' routes and"
+" the warehouse of the order."
+msgstr ""
+"Odoo n'a créé aucune livraison pour le remplacement. Vérifiez les routes des"
+" produits et l'entrepôt de la commande."
+
+#. module: sale_order_replacement_by_luumos
+#: model:luumos.replacement.reason,name:sale_order_replacement_by_luumos.reason_packing_error
+msgid "Packing error"
+msgstr "Erreur de préparation"
+
+#. module: sale_order_replacement_by_luumos
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.res_config_settings_view_form_luumos_replacement
+msgid ""
+"Post a 0.00 invoice for free replacements, so the order does not stay to "
+"invoice"
+msgstr ""
+"Comptabiliser une facture à 0.00 pour les remplacements gratuits, afin que "
+"la commande ne reste pas à facturer"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,help:sale_order_replacement_by_luumos.field_res_config_settings__luumos_replacement_invoice
+msgid ""
+"Post a 0.00 invoice for the replacement lines as soon as they can be "
+"invoiced, so the order does not stay \"to invoice\" and the cost of goods is"
+" booked like any other sale."
+msgstr ""
+"Comptabiliser une facture à 0.00 pour les lignes de remplacement dès "
+"qu'elles peuvent être facturées, afin que la commande ne reste pas « à "
+"facturer » et que le coût des marchandises soit comptabilisé comme pour "
+"toute autre vente."
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard_line__product_id
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_search_luumos_replacement
+msgid "Product"
+msgstr "Produit"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard__line_ids
+msgid "Products"
+msgstr "Produits"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard_line__quantity
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_list_luumos_replacement
+msgid "Quantity"
+msgstr "Quantité"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard__reason_id
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_search_luumos_replacement
+msgid "Reason"
+msgstr "Motif"
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/models/sale_order.py:0
+msgid "Replacement"
+msgstr "Remplacement"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_sale_order_line__luumos_replacement_cost
+msgid "Replacement Cost"
+msgstr "Coût du remplacement"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model,name:sale_order_replacement_by_luumos.model_luumos_replacement_reason
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_sale_order_line__luumos_replacement_reason_id
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_stock_picking__luumos_replacement_reason_id
+msgid "Replacement Reason"
+msgstr "Motif de remplacement"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.actions.act_window,name:sale_order_replacement_by_luumos.luumos_replacement_reason_action
+#: model:ir.ui.menu,name:sale_order_replacement_by_luumos.menu_luumos_replacement_reason
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.res_config_settings_view_form_luumos_replacement
+msgid "Replacement Reasons"
+msgstr "Motifs de remplacement"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_sale_order__luumos_replacement_count
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_view_form_luumos_replacement
+msgid "Replacements"
+msgstr "Remplacements"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard_line__replaced_line_id
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_sale_order_line__luumos_replaced_line_id
+msgid "Replaces"
+msgstr "Remplace"
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/models/sale_order.py:0
+msgid "Return %(picking)s was credited as follows:"
+msgstr "Le retour %(picking)s a été imputé comme suit :"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard__sale_order_id
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard_line__order_id
+msgid "Sale Order"
+msgstr "Commande client"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model,name:sale_order_replacement_by_luumos.model_sale_order
+msgid "Sales Order"
+msgstr "Commande client"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model,name:sale_order_replacement_by_luumos.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Ligne de commande"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_reason__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/wizard/luumos_replacement_wizard.py:0
+msgid "Set a quantity on at least one product."
+msgstr "Indiquez une quantité pour au moins un produit."
+
+#. module: sale_order_replacement_by_luumos
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.luumos_replacement_wizard_view_form
+msgid ""
+"Set a quantity on the items to ship again. Each one is added\n"
+"                    to the order at 0.00 and Odoo creates the delivery. If goods\n"
+"                    of the replaced line come back later, the return is set\n"
+"                    against the free replacement, so nothing is refunded for an\n"
+"                    item the customer still has."
+msgstr ""
+"Indiquez une quantité pour les articles à expédier à nouveau. Chacun est ajouté\n"
+"                    à la commande à 0.00 et Odoo crée la livraison. Si la marchandise\n"
+"                    de la ligne remplacée revient plus tard, le retour est imputé\n"
+"                    sur le remplacement gratuit : rien n'est donc remboursé pour un\n"
+"                    article que le client a toujours."
+
+#. module: sale_order_replacement_by_luumos
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.luumos_replacement_wizard_view_form
+msgid "Ship Replacement"
+msgstr "Expédier le remplacement"
+
+#. module: sale_order_replacement_by_luumos
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_list_luumos_replacement
+msgid "Shipped On"
+msgstr "Expédié le"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,help:sale_order_replacement_by_luumos.field_luumos_replacement_reason__code
+msgid ""
+"Short tag for the reason, e.g. \"damaged\". Other modules (a shop or "
+"warehouse connector) can pass it on."
+msgstr ""
+"Code court du motif, par ex. « damaged ». D'autres modules (un connecteur de"
+" boutique ou d'entrepôt) peuvent le transmettre."
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/models/sale_order.py:0
+msgid ""
+"The 0.00 invoice for the free replacement could not be posted. Invoice the "
+"replacement lines by hand."
+msgstr ""
+"La facture à 0.00 du remplacement gratuit n'a pas pu être comptabilisée. "
+"Facturez les lignes de remplacement manuellement."
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/models/sale_order.py:0
+msgid ""
+"The customer received a free replacement for these goods, so the return is "
+"set against the replacement and the paid line stays delivered."
+msgstr ""
+"Le client a reçu un remplacement gratuit pour cette marchandise : le retour "
+"est donc imputé sur le remplacement et la ligne payée reste livrée."
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,help:sale_order_replacement_by_luumos.field_luumos_replacement_wizard_line__product_id
+msgid ""
+"The item to ship. Another size or variant than the ordered one is fine."
+msgstr ""
+"L'article à expédier. Une autre taille ou variante que celle commandée est "
+"possible."
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,help:sale_order_replacement_by_luumos.field_luumos_replacement_wizard_line__replaced_line_id
+msgid ""
+"The paid line the free item stands in for. A return of either is credited "
+"against the replacement first. For a size swap, pick the line of the size "
+"that is replaced."
+msgstr ""
+"La ligne payée que l'article gratuit remplace. Un retour de l'un ou de "
+"l'autre est d'abord imputé sur le remplacement. Pour un échange de taille, "
+"choisissez la ligne de la taille remplacée."
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,help:sale_order_replacement_by_luumos.field_sale_order_line__luumos_replaced_line_id
+msgid ""
+"The paid line this free replacement stands in for. A return of either line "
+"is credited against the replacement first."
+msgstr ""
+"La ligne payée que ce remplacement gratuit vient remplacer. Un retour de "
+"l'une ou l'autre ligne est d'abord imputé sur le remplacement."
+
+#. module: sale_order_replacement_by_luumos
+#: model:luumos.replacement.reason,description:sale_order_replacement_by_luumos.reason_lost
+msgid ""
+"The parcel never arrived. If it comes back later, the return is credited "
+"against the replacement."
+msgstr ""
+"Le colis n'est jamais arrivé. S'il revient plus tard, le retour est imputé "
+"sur le remplacement."
+
+#. module: sale_order_replacement_by_luumos
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_search_luumos_replacement
+msgid "This Year"
+msgstr "Cette année"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,help:sale_order_replacement_by_luumos.field_stock_picking__luumos_is_replacement
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.stock_picking_view_form_luumos_replacement
+msgid "This delivery ships a free replacement."
+msgstr "Cette livraison expédie un remplacement gratuit."
+
+#. module: sale_order_replacement_by_luumos
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_line_view_list_luumos_replacement
+msgid "Total Cost"
+msgstr "Coût total"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model,name:sale_order_replacement_by_luumos.model_stock_picking
+msgid "Transfer"
+msgstr "Transfert"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard__warning_message
+msgid "Warning Message"
+msgstr "Message d'avertissement"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard__note
+msgid "What Happened"
+msgstr "Ce qui s'est passé"
+
+#. module: sale_order_replacement_by_luumos
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.sale_order_view_search_luumos_replacement
+msgid "With Free Replacement"
+msgstr "Avec remplacement gratuit"
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,field_description:sale_order_replacement_by_luumos.field_luumos_replacement_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Assistant"
+
+#. module: sale_order_replacement_by_luumos
+#: model:luumos.replacement.reason,description:sale_order_replacement_by_luumos.reason_packing_error
+msgid "Wrong item, size or quantity was shipped."
+msgstr ""
+"Un mauvais article, une mauvaise taille ou une mauvaise quantité a été "
+"expédié."
+
+#. module: sale_order_replacement_by_luumos
+#: model:ir.model.fields,help:sale_order_replacement_by_luumos.field_sale_order_line__luumos_is_replacement
+msgid "Zero-price line that ships a free replacement."
+msgstr "Ligne à prix nul qui expédie un remplacement gratuit."
+
+#. module: sale_order_replacement_by_luumos
+#. odoo-python
+#: code:addons/sale_order_replacement_by_luumos/wizard/luumos_replacement_wizard.py:0
+msgid "[Replacement] %s"
+msgstr "[Remplacement] %s"
+
+#. module: sale_order_replacement_by_luumos
+#: model_terms:ir.ui.view,arch_db:sale_order_replacement_by_luumos.luumos_replacement_wizard_view_form
+msgid "e.g. Wrong size shipped, parcel lost by the carrier"
+msgstr "par ex. Mauvaise taille expédiée, colis perdu par le transporteur"

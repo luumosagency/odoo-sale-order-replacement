@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="luumos_replacement_wizard_view_form" model="ir.ui.view">
+        <field name="name">luumos.replacement.wizard.form</field>
+        <field name="model">luumos.replacement.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Free Replacement">
+                <group>
+                    <group>
+                        <field name="sale_order_id"/>
+                    </group>
+                    <group>
+                        <field name="reason_id" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="note" placeholder="e.g. Wrong size shipped, parcel lost by the carrier"/>
+                </group>
+                <div class="alert alert-warning" role="alert" invisible="not warning_message">
+                    <field name="warning_message" nolabel="1"/>
+                </div>
+                <field name="line_ids" nolabel="1">
+                    <list editable="bottom">
+                        <field name="order_id" column_invisible="1"/>
+                        <field name="product_id"/>
+                        <field name="replaced_line_id" options="{'no_create': True}"/>
+                        <field name="quantity"/>
+                    </list>
+                </field>
+                <div class="text-muted">
+                    Set a quantity on the items to ship again. Each one is added
+                    to the order at 0.00 and Odoo creates the delivery. If goods
+                    of the replaced line come back later, the return is set
+                    against the free replacement, so nothing is refunded for an
+                    item the customer still has.
+                </div>
+                <footer>
+                    <button name="action_confirm" type="object" string="Ship Replacement"
+                            class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

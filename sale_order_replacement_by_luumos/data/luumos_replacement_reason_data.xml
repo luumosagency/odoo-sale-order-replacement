@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="reason_packing_error" model="luumos.replacement.reason">
+            <field name="name">Packing error</field>
+            <field name="code">packingerror</field>
+            <field name="sequence">10</field>
+            <field name="description">Wrong item, size or quantity was shipped.</field>
+        </record>
+        <record id="reason_damaged" model="luumos.replacement.reason">
+            <field name="name">Damaged in transit</field>
+            <field name="code">damaged</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="reason_lost" model="luumos.replacement.reason">
+            <field name="name">Lost or stopped parcel</field>
+            <field name="code">lost</field>
+            <field name="sequence">30</field>
+            <field name="description">The parcel never arrived. If it comes back later, the return is credited against the replacement.</field>
+        </record>
+        <record id="reason_defective" model="luumos.replacement.reason">
+            <field name="name">Defective product</field>
+            <field name="code">defective</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="reason_goodwill" model="luumos.replacement.reason">
+            <field name="name">Goodwill</field>
+            <field name="code">goodwill</field>
+            <field name="sequence">50</field>
+        </record>
+    </data>
+    <data noupdate="1">
+        <record id="config_invoice_replacements" model="ir.config_parameter">
+            <field name="key">sale_order_replacement_by_luumos.invoice_replacements</field>
+            <field name="value">True</field>
+        </record>
+    </data>
+</odoo>

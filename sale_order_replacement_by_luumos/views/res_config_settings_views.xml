@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_luumos_replacement" model="ir.ui.view">
+        <field name="name">res.config.settings.form.luumos.replacement</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <setting id="proforma_configuration" position="after">
+                <setting id="luumos_replacement_invoice"
+                         help="Post a 0.00 invoice for free replacements, so the order does not stay to invoice">
+                    <field name="luumos_replacement_invoice"/>
+                    <div class="mt8">
+                        <button name="%(sale_order_replacement_by_luumos.luumos_replacement_reason_action)d"
+                                type="action" string="Replacement Reasons" icon="oi-arrow-right"
+                                class="btn-link"/>
+                    </div>
+                </setting>
+            </setting>
+        </field>
+    </record>
+</odoo>

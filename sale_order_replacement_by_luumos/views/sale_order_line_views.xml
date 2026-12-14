@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_line_view_list_luumos_replacement" model="ir.ui.view">
+        <field name="name">sale.order.line.list.luumos.replacement</field>
+        <field name="model">sale.order.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Free Replacements" create="false" edit="false">
+                <field name="create_date" string="Shipped On" widget="date"/>
+                <field name="order_id"/>
+                <field name="order_partner_id"/>
+                <field name="product_id"/>
+                <field name="luumos_replaced_line_id"/>
+                <field name="luumos_replacement_reason_id"/>
+                <field name="product_uom_qty" string="Quantity"/>
+                <field name="qty_delivered" optional="show"/>
+                <field name="luumos_company_currency_id" column_invisible="1"/>
+                <field name="luumos_replacement_cost" sum="Total Cost"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sale_order_line_view_pivot_luumos_replacement" model="ir.ui.view">
+        <field name="name">sale.order.line.pivot.luumos.replacement</field>
+        <field name="model">sale.order.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <pivot string="Free Replacements" sample="1">
+                <field name="luumos_replacement_reason_id" type="row"/>
+                <field name="create_date" interval="month" type="col"/>
+                <field name="product_uom_qty" type="measure"/>
+                <field name="luumos_replacement_cost" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="sale_order_line_view_graph_luumos_replacement" model="ir.ui.view">
+        <field name="name">sale.order.line.graph.luumos.replacement</field>
+        <field name="model">sale.order.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <graph string="Free Replacements" type="bar" sample="1">
+                <field name="create_date" interval="month"/>
+                <field name="luumos_replacement_reason_id"/>
+                <field name="luumos_replacement_cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="sale_order_line_view_search_luumos_replacement" model="ir.ui.view">
+        <field name="name">sale.order.line.search.luumos.replacement</field>
+        <field name="model">sale.order.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="Free Replacements">
+                <field name="order_id"/>
+                <field name="order_partner_id"/>
+                <field name="product_id"/>
+                <field name="luumos_replacement_reason_id"/>
+                <filter name="this_year" string="This Year"
+                        domain="[('create_date', '&gt;=', (context_today() + relativedelta(month=1, day=1)).strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_reason" string="Reason" context="{'group_by': 'luumos_replacement_reason_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'create_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="sale_order_line_action_luumos_replacement" model="ir.actions.act_window">
+        <field name="name">Free Replacements</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="domain">[('luumos_is_replacement', '=', True)]</field>
+        <field name="context">{'create': False}</field>
+        <field name="search_view_id" ref="sale_order_line_view_search_luumos_replacement"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'pivot', 'view_id': ref('sale_order_line_view_pivot_luumos_replacement')}),
+            Command.create({'view_mode': 'graph', 'view_id': ref('sale_order_line_view_graph_luumos_replacement')}),
+            Command.create({'view_mode': 'list', 'view_id': ref('sale_order_line_view_list_luumos_replacement')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No free replacements yet</p>
+            <p>Every replacement shipped with the Free Replacement button on a sales order shows up here, with its reason and cost.</p>
+        </field>
+    </record>
+</odoo>

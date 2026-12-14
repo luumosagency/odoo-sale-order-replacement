@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_view_form_luumos_replacement" model="ir.ui.view">
+        <field name="name">sale.order.form.luumos.replacement</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <button name="action_cancel" position="before">
+                <field name="luumos_can_replace" invisible="1"/>
+                <button name="action_luumos_open_replacement_wizard" type="object"
+                        string="Free Replacement" invisible="not luumos_can_replace"
+                        groups="sales_team.group_sale_salesman"/>
+            </button>
+            <div name="button_box" position="inside">
+                <button name="action_luumos_view_replacements" type="object"
+                        class="oe_stat_button" icon="fa-refresh"
+                        invisible="not luumos_replacement_count">
+                    <field name="luumos_replacement_count" widget="statinfo" string="Replacements"/>
+                </button>
+            </div>
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="before">
+                <field name="luumos_is_replacement" column_invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list" position="attributes">
+                <attribute name="decoration-muted">luumos_is_replacement</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_order_view_search_luumos_replacement" model="ir.ui.view">
+        <field name="name">sale.order.search.luumos.replacement</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='activities_overdue']" position="before">
+                <filter name="luumos_with_replacement" string="With Free Replacement"
+                        domain="[('order_line.luumos_is_replacement', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
